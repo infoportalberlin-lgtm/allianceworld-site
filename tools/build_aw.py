@@ -66,20 +66,20 @@ divisions = divisions.replace('<h2>Одна вселенная. Девять н�
                               '<p class="eyebrow">Больше, чем игра</p><h2>Одна вселенная. Девять направлений.</h2>')
 cta = cta.replace('community.html', 'careers.html')
 
-game = '''<section class="hero" style="--hero:url(img/clinic_capsules.jpg)"><div class="wrap"><div class="hero-copy">
-<p class="eyebrow">Шаттл разбит. Ты очнулся первым.</p><h1>120 человек ждут тебя</h1>
+game = '''<section class="hero" style="--hero:url(aw/home.webp)"><div class="wrap"><div class="hero-copy">
+<p class="eyebrow">Alliance World Game · мы создаём новые миры</p><h1>120 человек ждут тебя</h1>
 <p>Они спят в капсулах. Аварийного запаса им хватит на 72 часа. Только ты можешь их разбудить — построить Клинику, сварить реагент и открыть капсулы одну за другой.</p>
 <div class="actions"><a class="btn" href="testers.html#join">Стать первопроходцем</a><a class="btn secondary" href="guide.html">Гайд по прохождению</a></div></div></div></section>
 
 <section class="section"><div class="wrap"><p class="eyebrow">Мобильная стратегия для Android · открытый тест</p><h2>Ты капитан разбитого шаттла</h2>
-<div class="feature"><img src="img/crash.jpg" alt="Разбитый шаттл на внешнем кольце Nodus"><div>
+<div class="feature"><img src="aw/universe.webp" alt="Шаттл у кольца Nodus"><div>
 <p>Чёрная дыра выбросила колонистский шаттл на внешнее кольцо планеты Nodus. Корпус расколот, вокруг туман и чужие твари. Первым тебя находит Ржавчик, ремонтный робот: «Капитан! Капитан, вы меня слышите? Мы живы».</p>
 <p>Спасай людей, отстраивай колонию, собирай героев и веди их через 32 главы Колец Nodus к Браме Тишины — и дальше, на Сервер II.</p></div></div></div></section>
 
 <section class="section alt"><div class="wrap"><h2>Разбуди их — по одному лицу за раз</h2>
 <div class="feature"><div><p>В Клинике 12 капсул, в каждой по 10 человек. Каждая открывается отдельно: ты видишь лицо, слышишь первые слова и встречаешь нового человека в колонии.</p>
 <p>Каждые 10 спасённых — <b>+1% к добыче</b> всей колонии. Первым просыпается Эйден, командир Стражи. Потом — братья, врач Вера, инженер Тара и другие.</p></div>
-<img src="img/clinic_hall.jpg" alt="Зал капсул в Клинике"></div>
+<img src="aw/founders.webp" alt="Спасённые колонисты у купола"></div>
 <div class="clips">''' + vid('CH02', 'Братья просыпаются вместе') + vid('WVERA', 'Вера, врач колонии') + vid('WTARA', 'Тара запускает двигатели') + vid('CH03', 'Колония просыпается') + vid('CH04', 'Первый союз с соседями') + '''</div></div></section>
 
 <section class="section"><div class="wrap"><h2>Твои люди — твои герои</h2><p class="intro">Каждого спасённого ты узнаешь по имени. По пути к отряду присоединятся герои Колец Nodus.</p>
@@ -111,8 +111,8 @@ g = open(OUT + 'guide.old.html').read() if os.path.exists(OUT + 'guide.old.html'
 if not os.path.exists(OUT + 'guide.old.html'):
     open(OUT + 'guide.old.html', 'w').write(g)
 gm = re.search(r'<main>(.*)</main>', g, re.S).group(1)
-gm = gm.replace('<ol class="steps">', '<ol class="steps">').replace('<figure class="story">', '<div class="feature gfeat">').replace('</div></figure>', '</div></div>')
-guide = ('<section class="hero small" style="--hero:url(img/clinic_hall.jpg)"><div class="wrap"><div class="hero-copy">'
+gm = gm.replace('img/clinic_hall.jpg', 'aw/founders.webp').replace('<ol class="steps">', '<ol class="steps">').replace('<figure class="story">', '<div class="feature gfeat">').replace('</div></figure>', '</div></div>')
+guide = ('<section class="hero small" style="--hero:url(aw/worlds.webp)"><div class="wrap"><div class="hero-copy">'
          '<p class="eyebrow">Гайд первопроходца</p><h1>Как пройти Кольца Nodus</h1>'
          '<p>От разбитого шаттла до Брамы Тишины: первые 15 минут по шагам, спасение всех 120, главы, решения и ремонт шаттла.</p>'
          '</div></div></section><section class="section guide"><div class="wrap">' + gm + '</div></section>')
@@ -152,21 +152,21 @@ for f, title, desc in [('universe.html', 'Вселенная — Alliance World 
     open(OUT + f, 'w').write(page(f, title, desc, m))
 
 # ---------------- css / js ----------------
-css = open(SRC + 'style.css').read().replace('assets/', 'aw/').replace('.png', '.webp')
+css = open(SRC + 'style.css').read().replace('--gold:#b9c7d0','--gold:#d6e0e6').replace('#b9c7d0','#b9c7d0').replace('assets/', 'aw/').replace('.png', '.webp')
 css += '''
-.brandlogo{height:30px;width:auto}.hero.small{min-height:min(440px,60vh)}
+.btn.secondary{background:#0b1a26cc;border-color:#b9c7d0;color:#e9f1f3}.btn.secondary:hover{background:#163042;color:#fff}.eyebrow{color:var(--cyan)!important}.brandlogo{height:30px;width:auto}.hero.small{min-height:min(440px,60vh)}
 .clips{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:30px 0 8px}.clip{margin:0}
-.clip video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;border:1px solid #d4b98134;background:#0d1e2b;display:block}
+.clip video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;border:1px solid #b9c7d034;background:#0d1e2b;display:block}
 .clip figcaption{font-size:13px;color:var(--muted);margin-top:6px}
 .faces{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin:10px 0}
-.face{background:linear-gradient(145deg,#102431,#0c1925);border:1px solid #d4b98134;border-radius:6px;overflow:hidden;text-align:center;padding-bottom:10px}
+.face{background:linear-gradient(145deg,#102431,#0c1925);border:1px solid #b9c7d034;border-radius:6px;overflow:hidden;text-align:center;padding-bottom:10px}
 .face img{width:100%;aspect-ratio:1;object-fit:cover}.face b{display:block;margin-top:8px;font-size:15px}.face span{font-size:12px;color:var(--muted)}
 .guide h2{font-size:clamp(26px,3vw,36px);margin-top:42px}.guide p,.guide li{color:var(--muted)}.guide b{color:var(--text)}
 .guide table{border-collapse:collapse;width:100%;margin:12px 0}.guide th,.guide td{border-bottom:1px solid var(--line);padding:10px;text-align:left}.guide th{color:var(--gold)}
-.steps{counter-reset:s;list-style:none;padding:0;max-width:900px}.steps li{counter-increment:s;border:1px solid #d4b98130;background:#0e202e;border-radius:5px;padding:14px 18px 14px 66px;margin:10px 0;position:relative}
+.steps{counter-reset:s;list-style:none;padding:0;max-width:900px}.steps li{counter-increment:s;border:1px solid #b9c7d030;background:#0e202e;border-radius:5px;padding:14px 18px 14px 66px;margin:10px 0;position:relative}
 .steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;color:var(--cyan);font-weight:750;display:grid;place-items:center}
 .note{border-left:3px solid var(--gold);background:#15232b;padding:15px 19px;color:#e3ddcf;margin:22px 0}
-.gfeat{margin:40px 0}.gfeat img{width:100%;border-radius:6px;border:1px solid #d4b98140}
+.gfeat{margin:40px 0}.gfeat img{width:100%;border-radius:6px;border:1px solid #b9c7d040}
 @media(max-width:950px){.faces{grid-template-columns:repeat(4,1fr)}.clips{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.clips{grid-template-columns:repeat(2,1fr)}.brand{font-size:11px;letter-spacing:1px}}
 '''
