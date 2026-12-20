@@ -15,7 +15,7 @@ TG = 'https://t.me/allianceworldtest'
 def header(cur):
     links = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == cur else '', t) for h, t in NAV)
     return ('<a class="skip" href="#main">К содержанию</a><header class="top"><div class="topinner">'
-            '<a class="brand" href="index.html"><img src="img/logo_silver.png" alt="Alliance World" class="brandlogo"><span class="brandname">ALLIANCE WORLD <b>GAME</b></span></a>'
+            '<a class="brand" href="index.html"><img src="img/aw_logo_s.png" alt="Alliance World" class="brandlogo"><span class="brandname">ALLIANCE WORLD <b>GAME</b></span></a>'
             '<button class="menu" aria-controls="nav" aria-expanded="false">Меню</button>'
             '<nav class="nav" id="nav" aria-label="Основное меню">' + links + '</nav>'
             '<a class="btn small" href="testers.html#join">Играть</a></div></header>')
@@ -32,7 +32,7 @@ def page(cur, title, desc, body):
     return ('<!doctype html><html lang="ru"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta name="description" content="%s"><meta name="theme-color" content="#07101b">'
-            '<title>%s</title><link rel="icon" href="img/logo_silver.png"><link rel="stylesheet" href="aw.css">'
+            '<title>%s</title><link rel="icon" href="img/favicon.png"><link rel="stylesheet" href="aw.css">'
             '<script defer src="aw.js"></script></head><body>%s<main id="main">%s</main>%s</body></html>'
             ) % (html.escape(desc), html.escape(title), header(cur), body, FOOTER)
 
@@ -67,7 +67,7 @@ divisions = divisions.replace('<h2>Одна вселенная. Девять н�
 cta = cta.replace('community.html', 'careers.html')
 
 game = '''<section class="hero" style="--hero:url(aw/home.webp)"><div class="wrap"><div class="hero-copy">
-<img class="herologo" src="img/logo_silver.png" alt="Alliance World Game"><p class="eyebrow">Мы создаём новые миры</p><h1>120 человек ждут тебя</h1>
+<img class="herologo" src="img/aw_logo.webp" alt="Alliance World Game"><p class="eyebrow">Мы создаём новые миры</p><h1>120 человек ждут тебя</h1>
 <p>Они спят в капсулах. Аварийного запаса им хватит на 72 часа. Только ты можешь их разбудить — построить Клинику, сварить реагент и открыть капсулы одну за другой.</p>
 <div class="actions"><a class="btn" href="testers.html#join">Стать первопроходцем</a><a class="btn secondary" href="guide.html">Гайд по прохождению</a></div></div></div></section>
 
@@ -152,7 +152,7 @@ for f, title, desc in [('universe.html', 'Вселенная — Alliance World 
 # ---------------- css / js ----------------
 css = open(SRC + 'style.css').read().replace('--gold:#b9c7d0','--gold:#d6e0e6').replace('#b9c7d0','#b9c7d0').replace('assets/', 'aw/').replace('.png', '.webp')
 css += '''
-.btn.secondary{background:#0b1a26cc;border-color:#b9c7d0;color:#e9f1f3}.btn.secondary:hover{background:#163042;color:#fff}.eyebrow{color:var(--cyan)!important}.brandlogo{height:46px;width:auto;filter:drop-shadow(0 0 10px #69e4e640)}.brand{gap:14px}.brandname{font-size:15px;letter-spacing:3px;font-weight:800;background:linear-gradient(180deg,#ffffff,#c3d0d8 55%,#8fa3b0);-webkit-background-clip:text;background-clip:text;color:transparent}.brandname b{color:var(--cyan);-webkit-text-fill-color:var(--cyan)}.herologo{width:min(380px,78vw);margin:0 0 18px -6px;filter:drop-shadow(0 6px 24px #000a) drop-shadow(0 0 18px #69e4e633)}.hero.small{min-height:min(440px,60vh)}
+.btn.secondary{background:#0b1a26cc;border-color:#b9c7d0;color:#e9f1f3}.btn.secondary:hover{background:#163042;color:#fff}.eyebrow{color:var(--cyan)!important}.brandlogo{height:56px;width:auto;margin:-8px 0}.brand{gap:14px}.brandname{font-size:15px;letter-spacing:3px;font-weight:800;background:linear-gradient(180deg,#ffffff,#c3d0d8 55%,#8fa3b0);-webkit-background-clip:text;background-clip:text;color:transparent}.brandname b{color:var(--cyan);-webkit-text-fill-color:var(--cyan)}.herologo{width:min(400px,80vw);margin:-40px 0 0 -40px}.hero.small{min-height:min(440px,60vh)}
 .clips{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:30px 0 8px}.clip{margin:0}
 .clip video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;border:1px solid #b9c7d034;background:#0d1e2b;display:block}
 .clip figcaption{font-size:13px;color:var(--muted);margin-top:6px}
