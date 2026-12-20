@@ -10,6 +10,7 @@ NAV = [('index.html', 'Игра'), ('guide.html', 'Гайд'), ('universe.html',
        ('testers.html', 'Первопроходцам'), ('careers.html', 'Команда'),
        ('foundation.html', 'Миссия'), ('roadmap.html', 'Путь проекта')]
 TG = 'https://t.me/allianceworldtest'
+FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScFJkQgWE5XupT2EdN178QsHhDpLkZlN4v0nq2LDnOc5IZodw/viewform'
 
 
 def header(cur):
@@ -24,7 +25,7 @@ def header(cur):
 FOOTER = ('<footer class="footer"><div class="wrap"><div>© 2026 Alliance World Game<br>PlatformaBüro, Berlin</div>'
           '<div class="footerlinks"><a href="guide.html">Гайд</a><a href="rules.html">Правила</a>'
           '<a href="privacy.html">Datenschutz</a><a href="impressum.html">Impressum</a>'
-          '<a href="delete.html">Удалить аккаунт</a><a href="' + TG + '">Telegram</a>'
+          '<a href="delete.html">Удалить аккаунт</a>'
           '<a href="mailto:infoportalberlin@gmail.com">infoportalberlin@gmail.com</a></div></div></footer>')
 
 
@@ -123,11 +124,11 @@ t = fix(main_of('testers.html'))
 t = re.sub(r'<section[^>]*>(?:(?!</section>).)*(?:portal|achievements)\.html.*?</section>', '', t, flags=re.S)
 join = '''<section class="section alt" id="join"><div class="wrap"><h2>Как стать первопроходцем</h2>
 <div class="timeline">
-<div class="step"><span class="stepnum">1</span><div><h3>Напиши в Telegram-группу</h3><p>Зайди в <a class="inline-link" href="''' + TG + '''">группу первопроходцев</a> и напиши свою почту Gmail — ту, что в Google Play на твоём телефоне. Почту лучше отправить личным сообщением администратору, а не в общий чат.</p></div></div>
-<div class="step"><span class="stepnum">2</span><div><h3>Получи приглашение</h3><p>Тебе пришлют ссылку. Открой её и нажми «Стать тестировщиком».</p></div></div>
-<div class="step"><span class="stepnum">3</span><div><h3>Установи игру</h3><p>По той же ссылке установи Alliance World Game из Google Play.</p></div></div>
-<div class="step"><span class="stepnum">4</span><div><h3>Играй и рассказывай</h3><p>Не удаляй игру и заходи хотя бы ненадолго каждый день. Ошибку или идею отправляй через «Поддержку» в игре или в группу: скриншот, что делал(а), что ожидал(а), модель телефона и версия игры (Настройки).</p></div></div>
-</div></div></section>'''
+<div class="step"><span class="stepnum">1</span><div><h3>Заполни анкету</h3><p>Пара минут: имя, Gmail от Google Play и чем тебе хочется заняться — играть, искать ошибки, предлагать идеи или войти в команду.</p></div></div>
+<div class="step"><span class="stepnum">2</span><div><h3>Получи приглашение</h3><p>Мы пришлём ссылку на твой Gmail. Открой её и нажми «Стать тестировщиком».</p></div></div>
+<div class="step"><span class="stepnum">3</span><div><h3>Установи игру и проснись на Nodus</h3><p>По той же ссылке установи Alliance World Game из Google Play — и 120 человек начнут ждать именно тебя.</p></div></div>
+</div><div class="actions" style="margin-top:28px"><a class="btn" href="''' + FORM + '''" target="_blank" rel="noopener">Заполнить анкету</a></div></div></section>'''
+t = re.sub(r'<section[^>]*>(?:(?!</section>).)*Получить приглашение.*?</section>', '', t, count=1, flags=re.S)
 t = re.sub(r'<a class="btn" href="testers.html#join">([^<]*)</a>', r'<a class="btn" href="#join">\1</a>', t)
 t = t.replace('<section class="section', join + '<section class="section', 1) if 'id="join"' not in t else t
 open(OUT + 'testers.html', 'w').write(page('testers.html', 'Первопроходцам — Alliance World Game',
@@ -136,10 +137,9 @@ open(OUT + 'testers.html', 'w').write(page('testers.html', 'Первопрохо
 # ---------------- careers: real contact instead of a local draft ----------------
 c = fix(main_of('careers.html'))
 c = re.sub(r'<section[^>]*>(?:(?!</section>).)*apply\.html.*?</section>', '', c, flags=re.S)
-c = re.sub(r'<form class="form" id="career-form".*?</form>', '''<div class="form"><h3>Как подать заявку</h3>
-<p>В команду приходят из игры. Напиши на <a class="inline-link" href="mailto:infoportalberlin@gmail.com?subject=Alliance%20World%20Game%20—%20в%20команду">infoportalberlin@gmail.com</a> с темой «В команду» и укажи:</p>
-<ul class="sub" style="font-size:15px"><li>имя или псевдоним и ник в игре;</li><li>до какой главы Колец Nodus ты дошёл(ла);</li><li>направление и что ты уже умеешь (ссылка на портфолио, если есть);</li><li>страна и часовой пояс.</li></ul>
-<p class="sub">Документы, пароли и личные данные сверх этого не присылай. Письма хранятся только для отбора в команду; удалить их можно в любой момент по запросу на тот же адрес.</p></div>''', c, flags=re.S)
+c = re.sub(r'<form class="form" id="career-form".*?</form>', '''<div class="form"><h3>Как попасть в команду</h3>
+<p>В команду приходят из игры: сначала стань первопроходцем, пройди первые главы и почувствуй этот мир. В анкете отметь «Хочу в команду проекта» и расскажи, что ты умеешь, — мы свяжемся с тобой.</p>
+<div class="actions"><a class="btn" href="''' + FORM + '''" target="_blank" rel="noopener">Заполнить анкету</a></div></div>''', c, flags=re.S)
 open(OUT + 'careers.html', 'w').write(page('careers.html', 'Команда — Alliance World Game',
                                            'Направления команды Alliance World Game и путь от игрока к создателю.', c))
 
