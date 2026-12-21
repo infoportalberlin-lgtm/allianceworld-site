@@ -4,11 +4,12 @@
 import re, html, os
 
 SRC = '/home/claude/ph2/'
+SRC12 = '/home/claude/ph12/'   # ChatGPT final package (phases I–XII): ecosystem pages, css/js
 OUT = '/home/claude/allianceworld-site/'
 
 NAV = [('index.html', 'Игра'), ('guide.html', 'Гайд'), ('universe.html', 'Вселенная'),
        ('testers.html', 'Первопроходцам'), ('careers.html', 'Команда'),
-       ('foundation.html', 'Миссия'), ('roadmap.html', 'Путь проекта')]
+       ('ecosystem.html', 'Экосистема'), ('roadmap.html', 'Путь проекта')]
 TG = 'https://t.me/allianceworldtest'
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScFJkQgWE5XupT2EdN178QsHhDpLkZlN4v0nq2LDnOc5IZodw/viewform'
 
@@ -23,7 +24,7 @@ def header(cur):
 
 
 FOOTER = ('<footer class="footer"><div class="wrap"><div>© 2026 Alliance World Game<br>PlatformaBüro, Berlin</div>'
-          '<div class="footerlinks"><a href="guide.html">Гайд</a><a href="rules.html">Правила</a>'
+          '<div class="footerlinks"><a href="guide.html">Гайд</a><a href="ecosystem.html">Экосистема</a><a href="publishing.html">Книги</a><a href="studios.html">Сериал</a><a href="events.html">События</a><a href="foundation.html">Миссия</a><a href="inclusion.html">Доступная работа</a><a href="partners.html">Партнёрам</a><a href="press.html">Медиацентр</a><a href="rules.html">Правила</a>'
           '<a href="privacy.html">Datenschutz</a><a href="impressum.html">Impressum</a>'
           '<a href="delete.html">Удалить аккаунт</a>'
           '<a href="mailto:infoportalberlin@gmail.com">infoportalberlin@gmail.com</a></div></div></footer>')
@@ -91,13 +92,13 @@ game = '''<section class="hero" style="--hero:url(aw/home.webp)"><div class="wra
 <p>В конце девяти глав ты делаешь выбор — и сразу видишь, к чему он привёл. Буря: закрыть щитом теплицу или казармы? Соседи просят еды: поделиться или сохранить запасы? Ноа просится в разведку — взять его или оставить с Верой?</p>
 <p>Правильного ответа нет. Каждый путь даёт свою награду, а твоя колония становится не похожей на чужие.</p></div></div></div></section>
 
-<section class="section"><div class="wrap"><h2>Кольца Nodus — 32 главы, 4 книги</h2><p class="intro">Сервер I — путь от края планеты к её центру. Каждая глава заканчивается сундуком, коротким роликом и шагом истории.</p>
+<section class="section"><div class="wrap"><h2>Кольца Nodus — 32 главы по первым трём книгам саги</h2><p class="intro">Сервер I — путь от края планеты к её центру. Каждая глава заканчивается сундуком, коротким роликом и шагом истории.</p>
 <div class="timeline">
-<div class="step"><span class="stepnum">I</span><div><h3>Падение · главы 1–8</h3><p>Авария, Клиника, первые соседи, метеоритный дождь, красный туман.</p></div></div>
-<div class="step"><span class="stepnum">II</span><div><h3>Война за кольца · главы 9–15</h3><p>Осада, Камень Отклика, Академия и Сад Вариантов.</p></div></div>
-<div class="step"><span class="stepnum">III</span><div><h3>Сердце Nodus · главы 16–24</h3><p>Зал Предков, Турнир Отклика, Брама Тишины, южная дорога.</p></div></div>
-<div class="step"><span class="stepnum">IV</span><div><h3>Переход · главы 25–32</h3><p>Ткач, Семь арок, наследие колонии — и Брама открывается.</p></div></div></div>
-<div class="clips">''' + vid('BOOK1', 'Книга I пройдена') + vid('BOOK2', 'Шторм над куполом') + vid('BOOK3', 'Пробуждение кольца') + vid('BOOK4', 'Маяки всех колоний') + '''</div>
+<div class="step"><span class="stepnum">I</span><div><h3>Часть I · Падение · главы 1–8</h3><p>Авария, Клиника, первые соседи, метеоритный дождь, красный туман.</p></div></div>
+<div class="step"><span class="stepnum">II</span><div><h3>Часть II · Война за кольца · главы 9–15</h3><p>Осада, Камень Отклика, Академия и Сад Вариантов.</p></div></div>
+<div class="step"><span class="stepnum">III</span><div><h3>Часть III · Тайны Nodus · главы 16–24</h3><p>Зал Предков, Турнир Отклика, Брама Тишины, южная дорога.</p></div></div>
+<div class="step"><span class="stepnum">IV</span><div><h3>Часть IV · Переход · главы 25–32</h3><p>Ткач, Семь арок, наследие колонии — и Брама открывается.</p></div></div></div>
+<div class="clips">''' + vid('BOOK1', 'Падение позади') + vid('BOOK2', 'Шторм над куполом') + vid('BOOK3', 'Пробуждение кольца') + vid('BOOK4', 'Маяки всех колоний') + '''</div>
 <div class="notice"><p>Ролики в игре короткие — несколько секунд после твоего действия, их всегда можно пропустить. Полная история-сериал выходит на YouTube.</p></div>
 <h3 style="margin-top:34px">Сервер II — Первая Пристань</h3><p class="sub" style="font-size:16px;max-width:780px">Игра не заканчивается на первом сервере. Через Браму Тишины можно пройти одному — пройдя все 32 главы — или альянсом из 20 игроков, со своей землёй и стартовым бонусом. На новый сервер переходят ник и имя альянса; трофеи и медали остаются с тобой.</p>
 </div></section>
@@ -117,7 +118,7 @@ guide = ('<section class="hero small" style="--hero:url(aw/worlds.webp)"><div cl
          '</div></div></section><section class="section guide"><div class="wrap">' + gm + '</div></section>')
 guide = re.sub(r'<h1>[^<]*</h1>\s*<p class="lead">.*?</p>', '', guide, count=1, flags=re.S)
 open(OUT + 'guide.html', 'w').write(page('guide.html', 'Гайд — как пройти Кольца Nodus · Alliance World Game',
-                                         'Гайд по прохождению Alliance World Game: первые шаги, спасение 120 человек, главы, решения, ремонт шаттла.', guide))
+                                         'Гайд по прохождению Alliance World Game: первые шаги на Nodus, колонисты, главы, решения капитана, ремонт шаттла.', guide))
 
 # ---------------- testers: Founders program + our real instructions ----------------
 t = fix(main_of('testers.html'))
@@ -149,8 +150,54 @@ for f, title, desc in [('universe.html', 'Вселенная — Alliance World 
     m = fix(main_of(f))
     open(OUT + f, 'w').write(page(f, title, desc, m))
 
+# ---------------- ecosystem pages (final package I–XII) ----------------
+REMAP = {'academy.html': 'careers.html', 'community.html': 'testers.html#join', 'media.html': 'press.html', 'journal.html': 'roadmap.html',
+         'global-community.html': 'global.html', 'dashboard.html': 'testers.html#join', 'workspace.html': 'ecosystem.html',
+         'apply.html': 'careers.html', 'feedback.html': 'testers.html#join', 'achievements.html': 'testers.html', 'portal.html': 'testers.html',
+         'community-calendar.html': 'events.html', 'en.html': 'index.html'}
+CONTACT = '''<section class="section"><div class="wrap"><h2>%s</h2><p class="intro">%s</p>
+<div class="actions"><a class="btn" href="mailto:infoportalberlin@gmail.com?subject=%s">Написать нам</a><a class="btn secondary" href="''' + FORM + '''" target="_blank" rel="noopener">Анкета первопроходца</a></div></div></section>'''
+ECO = [('ecosystem.html', 'Экосистема — Alliance World Game', 'Одна вселенная, много возможностей: игра, книги, сериал, события и сообщество Alliance World Game.', None),
+       ('publishing.html', 'Книги — Alliance World Game', 'Литературная вселенная Alliance World Game: сага «Хроники Последнего Солнца».', None),
+       ('studios.html', 'Сериал и анимация — Alliance World Game', 'Сериал, анимация и ролики по саге Alliance World Game.', None),
+       ('events.html', 'События — Alliance World Game', 'Игровые, онлайн и живые события вселенной Alliance World Game.', ('Предложить событие', 'Есть идея турнира, встречи или творческого конкурса? Напиши нам — обсудим.', 'Событие')),
+       ('global.html', 'Международное сообщество — Alliance World Game', 'Международное сообщество Alliance World Game: языки, регионы, общие события.', ('Предложить инициативу в своём регионе', 'Хочешь собрать игроков своей страны или помочь с переводом? Напиши нам.', 'Регион')),
+       ('hubs.html', 'Штаб-квартиры — Alliance World Game', 'Мечта о живых штаб-квартирах Alliance World Game: место для игр, творчества и встреч.', None),
+       ('inclusion.html', 'Доступная работа — Alliance World Game', 'Доступная работа в Alliance World Game, в том числе для людей с инвалидностью.', None),
+       ('partners.html', 'Партнёрам — Alliance World Game', 'Сотрудничество с Alliance World Game: технологии, издательства, образование, сообщества.', ('Предложить сотрудничество', 'Расскажи, кто ты и что хочешь создать вместе с нами, — ответим лично.', 'Сотрудничество')),
+       ('press.html', 'Медиацентр — Alliance World Game', 'Пресс-кит Alliance World Game: описание проекта и визуальные материалы.', None)]
+DROP = ['вымышл', 'Числа и условия не', 'Позиции не обозначают', 'не карта действующих', 'Статус: концепция публикации', 'не обещая действующих офисов',
+        'Нет заявленных дат, площадок', 'Иллюстрация — концепт', 'Это материалы предварительной презентации']
+for f, title, desc, contact in ECO:
+    m = open(SRC12 + f).read()
+    m = re.search(r'<main id="main">(.*)</main>', m, re.S).group(1)
+    m = re.sub(r'<section[^>]*>(?:(?!</section>).)*?Рабочий кабинет.*?</section>', '', m, flags=re.S)
+    if contact:
+        m = re.sub(r'<section[^>]*>(?:(?!</section>).)*?<form class="form draft-form".*?</section>', CONTACT % contact, m, count=1, flags=re.S)
+    m = re.sub(r'<form class="form draft-form".*?</form>', '', m, flags=re.S)
+    for a, b in REMAP.items():
+        m = m.replace('href="%s' % a, 'href="%s' % b)
+    m = m.replace('https://allianceworldgame.com/testers.html', 'testers.html#join')
+    for k in DROP:
+        m = re.sub(r'<(p|aside)[^>]*>(?:(?!</\1>).)*?%s.*?</\1>' % re.escape(k), '', m, flags=re.S)
+        m = re.sub(r'(?<=[>.]) ?[^<>.]*%s[^<>.]*\.' % re.escape(k), '', m)
+    m = re.sub(r'<div class="actions"><a class="btn" href="launch-ru.html">.*?</div>', '', m, flags=re.S)
+    m = fix(m).replace('Alliance World Games', 'Alliance World Game').replace('Alliance World Ecosystem', 'Экосистема Alliance World Game')
+    m = re.sub(r'Alliance World(?! Game)', 'Alliance World Game', m)
+    open(OUT + f, 'w').write(page(f, title, desc, m))
+
+# ---------------- 404 ----------------
+nf = ('<section class="hero small" style="--hero:url(aw/worlds.webp)"><div class="wrap"><div class="hero-copy">'
+      '<p class="eyebrow">Сбой навигации</p><h1>Здесь пока только туман</h1><p>Такой страницы нет. Вернись к шаттлу и выбери новый курс.</p>'
+      '<div class="actions"><a class="btn" href="index.html">На главную</a><a class="btn secondary" href="guide.html">Гайд</a></div></div></div></section>')
+open(OUT + '404.html', 'w').write(page('', 'Страница не найдена — Alliance World Game', 'Такой страницы нет.', nf).replace('href="aw.css"', 'href="/aw.css"').replace('src="aw.js"', 'src="/aw.js"').replace('src="img/', 'src="/img/').replace('href="img/', 'href="/img/').replace('url(aw/', 'url(/aw/'))
+# legal pages keep their light style; the internal tester group is never linked publicly
+for f in ['rules.html', 'delete.html', 'impressum.html', 'privacy.html']:
+    t = open(OUT + f).read().replace('<a href="https://t.me/allianceworldtest">Telegram</a>', '')
+    open(OUT + f, 'w').write(t)
+
 # ---------------- css / js ----------------
-css = open(SRC + 'style.css').read().replace('--gold:#b9c7d0','--gold:#d6e0e6').replace('#b9c7d0','#b9c7d0').replace('assets/', 'aw/').replace('.png', '.webp')
+css = open(SRC12 + 'style.css').read().replace('--gold:#b9c7d0','--gold:#d6e0e6').replace('#b9c7d0','#b9c7d0').replace('assets/', 'aw/').replace('.png', '.webp')
 css += '''
 .btn.secondary{background:#0b1a26cc;border-color:#b9c7d0;color:#e9f1f3}.btn.secondary:hover{background:#163042;color:#fff}.eyebrow{color:var(--cyan)!important}.brandlogo{height:56px;width:auto;margin:-8px 0}.brand{gap:14px}.brandname{font-size:15px;letter-spacing:3px;font-weight:800;background:linear-gradient(180deg,#ffffff,#c3d0d8 55%,#8fa3b0);-webkit-background-clip:text;background-clip:text;color:transparent}.brandname b{color:var(--cyan);-webkit-text-fill-color:var(--cyan)}.herologo{width:min(400px,80vw);margin:-40px 0 0 -40px}.hero.small{min-height:min(440px,60vh)}
 .clips{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:30px 0 8px}.clip{margin:0}
@@ -169,8 +216,10 @@ css += '''
 @media(max-width:620px){.clips{grid-template-columns:repeat(2,1fr)}.brand{font-size:11px;letter-spacing:1px}}
 '''
 open(OUT + 'aw.css', 'w').write(css)
-js = open(SRC + 'site.js').read()
-js = js.split("document.addEventListener('DOMContentLoaded',()=>{\n const tasks")[0]  # keep menu + filters only
+js = open(SRC12 + 'site.js').read()
+_a = js.index("document.addEventListener('DOMContentLoaded',()=>{\n const tasks")
+_b = js.index("document.addEventListener('DOMContentLoaded',()=>{\n document.querySelectorAll('[data-switcher]')")
+js = js[:_a] + js[_b:]  # menu + filters + switcher/copy; no local task lists or draft forms
 open(OUT + 'aw.js', 'w').write(js)
 print('built')
 
@@ -183,7 +232,7 @@ FIXES = {
   ('Каждая глава заканчивается сундуком, коротким роликом и шагом истории.', 'В конце каждой главы тебя ждёт сундук с наградой и короткий ролик: что произошло и куда ведёт дорога дальше.'),
   ('а твоя колония становится не похожей на чужие.', 'а твоя колония не похожа ни на одну другую.'),
   ('Игра не заканчивается на первом сервере. Через Браму Тишины можно пройти одному — пройдя все 32 главы — или альянсом из 20 игроков, со своей землёй и стартовым бонусом. На новый сервер переходят ник и имя альянса; трофеи и медали остаются с тобой.',
-   'Игра не заканчивается на первом сервере. Через Браму Тишины можно уйти в одиночку, завершив все 32 главы, или вместе с альянсом из 20 капитанов — тогда на новом сервере вас ждёт своя земля и стартовый бонус. С тобой переходят твоё имя и имя альянса, а трофеи и медали остаются навсегда.'),
+   'Игра не заканчивается на первом сервере. Через Браму Тишины можно уйти в одиночку, завершив все 32 главы, или вместе с альянсом из 20 капитанов — тогда на новом сервере вас ждёт своя земля и стартовый бонус. Ты ничего не теряешь: всё, что накоплено, едет с тобой в Сундуке перехода — ресурсы и кристаллы целиком, а снаряжение можно разобрать на материалы для нового. Имя, альянс, трофеи и артефакты остаются с тобой навсегда.'),
  ],
  'testers.html': [
   ('Пара минут: имя, Gmail от Google Play и чем тебе хочется заняться — играть, искать ошибки, предлагать идеи или войти в команду.', 'Это займёт пару минут: имя, Gmail, к которому привязан Google Play, и чем тебе интересно заниматься — играть, искать ошибки, предлагать идеи или войти в команду.'),
@@ -226,3 +275,56 @@ for f, pairs in FIXES.items():
     s = s.replace('<h2>Подготовить заявку</h2><p class="intro"></p>', '')
     open(OUT + f, 'w').write(s)
 print('copy fixed')
+
+# ---------------- copy for the ecosystem pages: Russian, «ты», no paperwork tone ----------------
+ALL = [('>Global Hubs<', '>Штаб-квартиры<'), ('>Publishing<', '>Книги<'), ('>Studios<', '>Сериал и анимация<'), ('>Events<', '>События<'),
+       ('>Media<', '>Медиацентр<'), ('>Inclusion<', '>Доступная работа<'), ('Alliance World Game Academy', 'Академия'),
+       ('Alliance World Game Publishing', 'Книги вселенной'), ('Alliance World Game Studios', 'Сериал и анимация'), ('Alliance World Game Events', 'События'),
+       ('Alliance World Game Global Hubs', 'Штаб-квартиры'), ('Alliance World Game Partnerships', 'Партнёрство'), ('Alliance World Game Media', 'Медиацентр'),
+       ('Alliance World Game · доступные возможности', 'Доступная работа'), ('Скачать PNG', 'Скачать'),
+       ('>Подготовить анкету<', '>Заполнить анкету<'), ('>Подготовить заявку<', '>Заполнить анкету<'), ('>Черновик заявки<', '>Заполнить анкету<')]
+EF = {
+ 'ecosystem.html': [('Начинаем с мобильной стратегии и первого тестового сообщества. Дальше — литературная, творческая и социальная экосистема.', 'Всё начинается с игры и первых первопроходцев. Вокруг неё растут книги, сериал, события и сообщество — одна вселенная, в которой каждый найдёт своё место.'),
+                    ('>Открыть структуру<', '>Смотреть направления<'), ('>Первый тест<', '>Стать первопроходцем<'),
+                    ('Первый игровой мир и внешнее тестирование.', 'Первый мир — Кольца Nodus — уже открыт для первопроходцев.'),
+                    ('Первопроходцы, альянсы и развитие.', 'Первопроходцы, альянсы и друзья по всему миру.'),
+                    ('Концепция обучения и наставничества.', 'Обучение и наставничество для тех, кто хочет создавать игры вместе с нами.'),
+                    ('Будущие региональные пространства.', 'Живые места встреч игроков — наша мечта.'),
+                    ('Доступные возможности для профессионалов.', 'Работа, доступная каждому, где бы ты ни жил.'),
+                    ('Как развивать проект последовательно', 'Шаг за шагом'),
+                    ('Игровая стабильность и опыт первых участников.', 'Первопроходцы проходят первый мир вместе с нами.'),
+                    ('Подтверждённые роли, процессы, доступные условия.', 'Лучшие игроки становятся частью команды.'),
+                    ('Литературные и медийные публикации по мере готовности.', 'Книги, сериал и новые истории.'),
+                    ('Партнёрские связи, образование, встречи и сообщества.', 'Игроки и партнёры из разных стран.'),
+                    ('Только после появления ресурсов и подтверждения жизнеспособности.', 'Настоящие штаб-квартиры, где можно встретиться вживую.'),
+                    ('Выберите, как вы хотите участвовать: играть, тестировать, создавать или предложить сотрудничество.', 'Выбери, с чего начать: играть, создавать вместе с нами или предложить сотрудничество.')],
+ 'publishing.html': [('Литературная вселенная — сердце проекта. Долгосрочный замысел включает 57 книг; первая история ведёт к Серебряному плато.', 'Сага «Хроники Последнего Солнца» — сердце нашей вселенной: 57 книг о людях, которые потеряли Землю и нашли новый мир. Первые книги — это то, что ты проживаешь в игре на Кольцах Nodus.'),
+                     ('>Литературный портал<', '>Читать о саге<'), ('Хроники последнего солнца · Книга I', 'Хроники Последнего Солнца · Книга I «Падение сквозь чёрную дыру»'),
+                     ('57 книг — долгосрочная концепция.', '57 книг в семи сезонах.'), ('Названия и даты остальных томов публикуются после редакционного утверждения.', 'О выходе новых книг расскажем в новостях.'),
+                     ('Доступность зависит от подготовки произведений и прав.', ''), ('Публикации будут проверяться на соответствие канону.', ''),
+                     ('Точные даты появятся после согласования программы.', ''), ('Литература, сценарии, переводы и редактура — возможные творческие направления.', 'Литература, сценарии, переводы, редактура — напиши, что тебе близко.')],
+ 'studios.html': [('Семь сезонов — долгосрочная концепция.', 'Впереди семь сезонов.'), ('Публикация только после согласования готового материала.', 'Новая серия выходит на YouTube и в нашем канале.'),
+                  ('Оригинальный звук, музыка и озвучивание с подтверждёнными правами.', 'Своя музыка, звук и озвучка.'),
+                  ('Ищем интерес к будущим творческим направлениям, не объявляем открытых вакансий без подтверждения.', 'Рисуешь, монтируешь, пишешь музыку? Расскажи о себе — творческая команда растёт вместе с проектом.')],
+ 'events.html': [('Будущий календарь', 'Какие бывают события'), ('Даты и правила будут опубликованы после утверждения.', 'Даты объявим в новостях.')],
+ 'global.html': [('География будущего сообщества', 'Игроки со всего мира'), ('Кандидаты на роли координаторов и переводчиков могут описать интересы.', 'Ищем координаторов и переводчиков.'),
+                 ('Планируются связи по мере появления участников и ресурсов.', ''), ('Направления заполнятся по итогам реального интереса игроков.', ''),
+                 ('Будущие ответственные за культурные и организационные связи.', 'Люди, которые объединяют игроков своей страны.')],
+ 'hubs.html': [('План региональных творческих пространств для встреч, работы и культурных событий. Первым шагом остаётся онлайн-сообщество.', 'Мы мечтаем о живых штаб-квартирах, где игроки встречаются, творят и работают вместе. Начинаем с онлайн-сообщества — а дальше будем строить их шаг за шагом.'),
+               ('Только после утверждения бюджета, договоров и команды.', 'Первая настоящая штаб-квартира.'),
+               ('Мы рассматриваем инициативы; работающие штабы пока не объявлены.', 'Хочешь собрать игроков в своём городе или знаешь подходящее место? Напиши нам.')],
+ 'inclusion.html': [('Не собираем медицинские сведения для предварительного интереса.', 'Мы не спрашиваем о диагнозах.'),
+                    ('Цель проекта — 1000 рабочих мест в перспективе, но это не число доступных вакансий. Фонд и программа находятся в концепции.', 'Наша цель — 1000 рабочих мест и собственный фонд онлайн-работы для людей с инвалидностью. Мы идём к ней вместе с игроками.')],
+ 'partners.html': [('Предварительный диалог о долгосрочных проектах при наличии подтверждённых данных.', 'Долгосрочные проекты вокруг вселенной.')],
+ 'press.html': [('Медиацентр для редакторов, создателей контента и будущих информационных партнёров.', 'Всё для журналистов, блогеров и авторов: описание проекта и картинки.'),
+                ('Alliance World Game — разрабатываемая мобильная стратегия и концепция международной творческой вселенной. Первая игра посвящена выживанию колонии на чужой планете. Команда готовится развивать проект через тестирование и обратную связь игроков.',
+                 'Alliance World Game — мобильная стратегия для Android по саге «Хроники Последнего Солнца». Земля погибла, колонисты прошли сквозь чёрную дыру и оказались на живой планете Nodus. Игрок осваивает её кольцо за кольцом, собирает альянс и открывает путь в новые миры.'),
+                ('Подготовьте предложение о публикации или совместном проекте.', 'Напиши нам — ответим лично.')],
+}
+for f in EF:
+    s = open(OUT + f).read()
+    for a, b in ALL + EF[f]:
+        s = s.replace(a, b)
+    s = s.replace('<p class="switch-detail"></p>', '').replace('<p></p>', '')
+    open(OUT + f, 'w').write(s)
+print('eco copy fixed')
