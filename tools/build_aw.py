@@ -10,7 +10,6 @@ OUT = '/home/claude/allianceworld-site/'
 NAV = [('index.html', 'Игра'), ('guide.html', 'Гайд'), ('universe.html', 'Вселенная'),
        ('testers.html', 'Первопроходцам'), ('careers.html', 'Команда'),
        ('ecosystem.html', 'Экосистема'), ('roadmap.html', 'Путь проекта')]
-TG = 'https://t.me/allianceworldtest'
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScFJkQgWE5XupT2EdN178QsHhDpLkZlN4v0nq2LDnOc5IZodw/viewform'
 
 
@@ -193,7 +192,7 @@ nf = ('<section class="hero small" style="--hero:url(aw/worlds.webp)"><div class
 open(OUT + '404.html', 'w').write(page('', 'Страница не найдена — Alliance World Game', 'Такой страницы нет.', nf).replace('href="aw.css"', 'href="/aw.css"').replace('src="aw.js"', 'src="/aw.js"').replace('src="img/', 'src="/img/').replace('href="img/', 'href="/img/').replace('url(aw/', 'url(/aw/'))
 # legal pages keep their light style; the internal tester group is never linked publicly
 for f in ['rules.html', 'delete.html', 'impressum.html', 'privacy.html']:
-    t = open(OUT + f).read().replace('<a href="https://t.me/allianceworldtest">Telegram</a>', '')
+    t = open(OUT + f).read(); t = re.sub(r'<a href="https://t\.me/[^"]*">Telegram</a>', '', t)
     open(OUT + f, 'w').write(t)
 
 # ---------------- css / js ----------------
