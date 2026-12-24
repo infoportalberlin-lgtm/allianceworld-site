@@ -76,7 +76,7 @@ game = '''<section class="hero" style="--hero:url(aw/home.webp)"><div class="wra
 <section class="section"><div class="wrap"><p class="eyebrow">Мобильная стратегия для Android · открытый тест</p><h2>Мир, который ты проходишь сам</h2>
 <div class="feature"><img src="aw/universe.webp" alt="Шаттл у кольца Nodus"><div>
 <p>Nodus устроен как кольца: от дикого внешнего края к загадочному сердцу планеты. Каждое кольцо — новые земли, новые враги и новые тайны. Ты начинаешь с разбитого шаттла, а дойти можешь до Брамы Тишины — врат в следующий мир.</p>
-<p>История игры идёт по книгам саги Alliance World: ты не читаешь её — ты проживаешь её сам, глава за главой. А за первым миром тебя ждут новые серверы, новые планеты и новые испытания.</p></div></div></div></section>
+<p>История игры идёт по книгам саги «Хроники Последнего Солнца»: ты не читаешь её — ты проживаешь её сам, глава за главой. А за первым миром тебя ждут новые серверы, новые планеты и новые испытания.</p></div></div></div></section>
 
 <section class="section alt"><div class="wrap"><h2>Разбуди их — по одному лицу за раз</h2>
 <div class="feature"><div><p>В Клинике 12 капсул, в каждой по 10 человек. Каждая открывается отдельно: ты видишь лицо, слышишь первые слова и встречаешь нового человека в колонии.</p>
@@ -328,3 +328,14 @@ for f in EF:
     s = s.replace('<p class="switch-detail"></p>', '').replace('<p></p>', '')
     open(OUT + f, 'w').write(s)
 print('eco copy fixed')
+
+# ---------------- index: «nine directions» in Russian, linked to the ecosystem pages ----------------
+s = open(OUT + 'index.html').read()
+for en, ru, href in [('Games', 'Игры', 'guide.html'), ('Publishing', 'Книги', 'publishing.html'), ('Studios', 'Сериал и анимация', 'studios.html'),
+                     ('Technology', 'Технологии', 'careers.html'), ('Media', 'Медиа', 'press.html'), ('Community', 'Сообщество', 'testers.html'),
+                     ('Academy', 'Академия', 'careers.html'), ('Global Hubs', 'Штаб-квартиры', 'hubs.html'), ('Foundation', 'Фонд', 'foundation.html')]:
+    s = s.replace('<h3>%s</h3>' % en, '<h3><a href="%s">%s</a></h3>' % (href, ru))
+s = s.replace('От первой игры к международной творческой экосистеме. Некоторые направления находятся в концепции и будут открываться по мере готовности.',
+              'От первой игры — к целой вселенной. Новые направления открываются по мере того, как растёт наше сообщество. <a href="ecosystem.html">Вся экосистема →</a>')
+open(OUT + 'index.html', 'w').write(s)
+print('index directions fixed')
